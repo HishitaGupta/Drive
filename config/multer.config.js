@@ -1,12 +1,17 @@
+require('dotenv').config();
+
 const { credential } = require('firebase-admin');
 const multer = require('multer');
 const firebaseStorage = require('multer-firebase-storage');
 const firebase = require("../config/firebase.config")
-const serviceAccount = require ("../backend-drive-project-firebase-adminsdk-bxpsu-98fd3c2ada.json")
+// console.log(process.env.FIREBASE_KEY)
+const serviceAccount = JSON.parse(process.env.FIREBASE_KEY);
+
+
 
 const storage = firebaseStorage({
     credentials:firebase.credential.cert(serviceAccount),
-    bucketName:"backend-drive-project.appspot.com",
+    bucketName: process.env.FIREBASE_BUCKET,
     unique:true,
 })
 
