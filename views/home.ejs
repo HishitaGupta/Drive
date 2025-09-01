@@ -84,7 +84,7 @@
       <% files .forEach((file)=>{%>
       <div class="p-2 rounded-md bg-gray-100 cursor-pointer flex justify-between">
         <h1><%= file.originalName %></h1>
-        <a href="/download/<%= file.path %>" 
+        <a href="/api/download/<%= file.path %>" 
           download="<%= file.originalName %>">Download</a>
       </div>
      <% })%>

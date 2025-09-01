@@ -39,13 +39,23 @@ router.post('/register',
 
         const hashPassword = await bcrypt.hash(password, 10)
 
-        const newUser = await userModel.create({
+        const user = await userModel.create({
             email,
             username,
             password: hashPassword,
         })
 
-        res.json(newUser)
+         const token = jwt.sign({
+            userId:user._id,
+            email:user.email,
+            username: user.username,
+        },process.env.JWT_SECRET)
+
+        res.cookie('token',token)
+        // localStorage.setItem('token', token);
+
+        // res.json(newUser)
+        res.redirect('/api/home');
 
     })
 
@@ -91,15 +101,9 @@ router.post('/login',
 
         }
 
-        const token = jwt.sign({
-            userId:user._id,
-            email:user.email,
-            username: user.username,
-        },process.env.JWT_SECRET)
-
-        res.cookie('token',token)
-
-        res.send("Logged In")
+       
+        
+        res.redirect('/api/home');
         
     })
 
