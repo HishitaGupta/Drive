@@ -3,6 +3,7 @@ node_modules/
 
 # Environment variables
 .env
+<<<<<<< HEAD
 
 # Firebase service account JSON (never commit)
 *.json
@@ -27,3 +28,7 @@ build/
 .idea/
 *.sublime-workspace
 *.sublime-project
+=======
+node_modules
+backend-drive-project-firebase-adminsdk-bxpsu-98fd3c2ada.json
+>>>>>>> parent of 56ef901 (changes)
